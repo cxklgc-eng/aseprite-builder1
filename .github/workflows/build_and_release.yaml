@@ -157,8 +157,8 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Test-Path -LiteralPath 'aseprite.exe')) { throw 'Compiled executable not found' }
-          & .\aseprite.exe -b --version
-          if ($LASTEXITCODE -ne 0) { throw "Aseprite version check failed (exit $LASTEXITCODE)" }
+          $process = Start-Process -FilePath (Resolve-Path -LiteralPath 'aseprite.exe').Path -ArgumentList @("-b", "--version") -NoNewWindow -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Aseprite version check failed (exit $($process.ExitCode))" }
       - name: Clean Up Build folder
         working-directory: aseprite/build/bin
         shell: bash
